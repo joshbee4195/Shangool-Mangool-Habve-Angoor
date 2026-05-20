@@ -1,0 +1,45 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class MovableOBJ_Trigger : MonoBehaviour
+{
+
+    public GameControl control;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "movable")
+        {
+            Debug.Log("movable done");
+
+           // control.Lvl = 1;
+
+            data.endTransport = true;
+
+            if (data.endCollect && data.endPlane && data.endTransport)
+            {
+                control.Lvl = 6;
+            }
+
+            else
+            {
+
+                control.Lvl = 1;
+            }
+            //start next phase
+        }
+    }
+}
